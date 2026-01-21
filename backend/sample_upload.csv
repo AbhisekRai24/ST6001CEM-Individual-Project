@@ -1,0 +1,9 @@
+name,email,age,gender,gymStartDate,week1,week2,week3,week4
+John Doe,john@example.com,28,male,15/10/2024,5,4,5,4
+Jane Smith,jane@example.com,22,female,20/11/2024,3,2,1,0
+Mike Johnson,mike@example.com,35,male,01/09/2024,6,5,6,5
+Sarah Williams,sarah@example.com,19,female,10/11/2024,2,3,3,4
+David Brown,david@example.com,42,male,05/08/2024,4,4,3,2
+Emma Davis,emma@example.com,31,female,12/11/2024,0,0,0,0
+Chris Wilson,chris@example.com,27,other,25/09/2024,5,5,4,5
+Lisa Anderson,lisa@example.com,45,female,08/07/2024,3,2,2,1

@@ -1,0 +1,51 @@
+{
+  "active_model": "lightgbm",
+  "available_models": [
+    "lightgbm",
+    "random_forest"
+  ],
+  "features": [
+    "age",
+    "membership_days",
+    "gender_encoded",
+    "week1",
+    "week2",
+    "week3",
+    "week4",
+    "avg_attendance",
+    "total_attendance",
+    "attendance_trend",
+    "consistency_score",
+    "zero_weeks",
+    "recent_drop",
+    "sharp_decline",
+    "last_week_zero",
+    "membership_encoded",
+    "personal_training_sessions",
+    "has_workout_partner",
+    "referral_social",
+    "engagement_score",
+    "premium_with_pt",
+    "has_social_support",
+    "risky_newcomer",
+    "committed_member",
+    "age_young",
+    "age_mid",
+    "age_senior",
+    "new_member",
+    "mid_member",
+    "veteran"
+  ],
+  "nepal_version": true,
+  "last_trained": "2026-01-21T21:43:06.832802",
+  "training_samples": 200,
+  "test_samples": 50,
+  "last_switched": "2026-01-21T16:10:17.040243",
+  "switch_history": [
+    {
+      "from": "random_forest",
+      "to": "lightgbm",
+      "timestamp": "2026-01-21T16:10:17.040243"
+    }
+  ]
+}
