@@ -8,10 +8,8 @@ function MembersTab({ predictions }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  // Filter predictions
   const filteredPredictions = useMemo(() => {
     let filtered = [...predictions];
-
     // Search filter
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
@@ -20,13 +18,10 @@ function MembersTab({ predictions }) {
         p.email.toLowerCase().includes(query)
       );
     }
-
     // Risk filter
     if (riskFilter !== 'any') {
       filtered = filtered.filter(p => p.riskLevel === riskFilter);
     }
-
-    // Sort
     const riskScore = (level) => {
       if (level === 'high') return 3;
       if (level === 'medium') return 2;
@@ -55,12 +50,10 @@ function MembersTab({ predictions }) {
     return filtered;
   }, [predictions, searchQuery, riskFilter, sortBy]);
 
-  // Pagination
   const totalPages = Math.ceil(filteredPredictions.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedPredictions = filteredPredictions.slice(startIndex, startIndex + itemsPerPage);
 
-  // Reset to page 1 when filters change
   const handleFilterChange = (setter) => (value) => {
     setter(value);
     setCurrentPage(1);
@@ -68,7 +61,6 @@ function MembersTab({ predictions }) {
 
   return (
     <div>
-      {/* Search and Filters Bar */}
       <div style={{
         background: 'white',
         padding: '20px',
@@ -82,7 +74,6 @@ function MembersTab({ predictions }) {
           gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
           gap: '12px'
         }}>
-          {/* Search */}
           <input
             type="text"
             placeholder="🔍 Search by name or email..."
@@ -99,8 +90,6 @@ function MembersTab({ predictions }) {
             onFocus={(e) => e.target.style.borderColor = '#6366f1'}
             onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
           />
-
-          {/* Risk Filter */}
           <select
             value={riskFilter}
             onChange={(e) => handleFilterChange(setRiskFilter)(e.target.value)}
@@ -143,7 +132,6 @@ function MembersTab({ predictions }) {
           </select>
         </div>
 
-        {/* Results Count */}
         <div style={{
           marginTop: '12px',
           fontSize: '14px',
@@ -157,7 +145,6 @@ function MembersTab({ predictions }) {
             {searchQuery && ` matching "${searchQuery}"`}
           </span>
 
-          {/* Quick Stats */}
           <div style={{ display: 'flex', gap: '16px', fontSize: '13px' }}>
             <span>
               🔴 {filteredPredictions.filter(p => p.riskLevel === 'high').length}
@@ -172,7 +159,6 @@ function MembersTab({ predictions }) {
         </div>
       </div>
 
-      {/* Members List */}
       {paginatedPredictions.length > 0 ? (
         <div>
           {paginatedPredictions.map((prediction) => (
@@ -180,8 +166,7 @@ function MembersTab({ predictions }) {
               key={prediction.email}
               prediction={prediction}
               onMemberDeleted={(email) => {
-                // Remove from local state
-                window.location.reload(); // Or implement proper state update
+                window.location.reload(); 
               }}
             />
           ))}
@@ -230,7 +215,6 @@ function MembersTab({ predictions }) {
             ← Previous
           </button>
 
-          {/* Page Numbers */}
           <div style={{ display: 'flex', gap: '4px' }}>
             {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
               let pageNum;

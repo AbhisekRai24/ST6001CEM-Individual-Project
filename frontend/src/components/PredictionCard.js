@@ -31,17 +31,13 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
     riskFactors,
   } = prediction;
 
-  // Calculate metrics
 
   const retentionPercentage = (retentionProbability * 100).toFixed(0);
   const hasWeeklyData = week1 !== undefined && week4 !== undefined;
   const attendanceTrend = hasWeeklyData ? week4 - week1 : 0;
-  // const isMLPrediction = predictionSource && predictionSource !== 'rule_based';
   const actualModelSource = prediction.modelUsed || predictionSource;
   const isMLPrediction = actualModelSource && actualModelSource !== 'rule_based';
 
-
-  // Progress bar color
   const getProgressBarColor = (retention) => {
     if (retention >= 0.70) return '#10b981';
     if (retention >= 0.40) return '#f59e0b';
@@ -61,7 +57,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
     return '#ef4444';
   };
 
-  // Load notes when Actions tab is opened
   useEffect(() => {
     if (activeTab === 'actions' && isExpanded) {
       loadNotes();
@@ -69,7 +64,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
     }
   }, [activeTab, isExpanded]);
 
-  // Load member notes
   const loadNotes = async () => {
     setIsLoadingNotes(true);
     try {
@@ -85,7 +79,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
     }
   };
 
-  // Load alert history
   const loadAlerts = async () => {
     setIsLoadingAlerts(true);
     try {
@@ -101,7 +94,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
     }
   };
 
-  // Send alert email
   const handleSendAlert = async () => {
     if (!confirm(`Send retention alert to ${name}?\n\nThis will send an email encouraging them to return to the gym.`)) {
       return;
@@ -117,7 +109,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
 
       if (response.ok) {
         alert(`✅ Alert sent successfully!\n\nTo: ${name}\nSubject: ${data.alert.subject}\n\nThe alert has been logged in the system.`);
-        loadAlerts(); // Refresh alert history
+        loadAlerts(); 
       } else {
         alert(`❌ Failed to send alert: ${data.error}`);
       }
@@ -126,8 +118,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
       alert('❌ Failed to send alert. Please try again.');
     }
   };
-
-  // Add note
   const handleAddNote = async () => {
     const noteText = prompt(`Add note for ${name}:`);
 
@@ -141,7 +131,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           note: noteText.trim(),
-          staffName: 'Staff'  // In production: get from auth
+          staffName: 'Staff' 
         })
       });
 
@@ -172,12 +162,9 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
 
       if (response.ok) {
         alert(`✅ ${name} has been deleted successfully.`);
-
-        // Call parent callback to refresh data
         if (onMemberDeleted) {
           onMemberDeleted(email);
         } else {
-          // Fallback: reload page
           window.location.reload();
         }
       } else {
@@ -200,7 +187,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
       border: '1px solid #e5e7eb',
       transition: 'all 0.3s ease'
     }}>
-      {/* Progress Bar */}
       <div style={{
         height: '6px',
         background: '#f3f4f6',
@@ -218,7 +204,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
         }}></div>
       </div>
 
-      {/* Card Header */}
       <div style={{ padding: '16px' }}>
         <div style={{
           display: 'flex',
@@ -278,7 +263,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
           </div>
         </div>
 
-        {/* Metrics Row */}
         <div style={{
           display: 'flex',
           gap: '20px',
@@ -303,7 +287,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
           )}
         </div>
 
-        {/* Expand/Collapse Button */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           style={{

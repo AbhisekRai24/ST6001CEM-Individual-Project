@@ -16,7 +16,7 @@ function DashboardPage() {
   const [insights, setInsights] = useState({});
   const [modal, setModal] = useState({ open: false, message: "" });
 
-  // --- Data Loading Logic ---
+
   const loadInsights = useCallback(async () => {
     try {
       const response = await getInsights();
@@ -48,7 +48,7 @@ function DashboardPage() {
     fetchDashboardData();
   }, []);
 
-  // --- Event Handlers ---
+ 
   const handleUploadSuccess = (newPredictions, count) => {
     setPredictions((prev) => {
       const emails = new Set(newPredictions.map((item) => item.email));
@@ -66,8 +66,6 @@ function DashboardPage() {
   const handleMemberDeleted = (email) => {
     setPredictions(p => p.filter(x => x.email !== email));
   };
-
-  // --- Render Helpers ---
   if (loading) return (
     <div style={localStyles.loader}>
       <div className="spinner"></div>
@@ -89,10 +87,7 @@ function DashboardPage() {
       setActiveTab={setActiveTab}
       memberCount={predictions.length}
     >
-      {/* Error Banner */}
       {error && <div style={localStyles.errorBar}>{error}</div>}
-
-      {/* Tab Switcher Logic */}
       {activeTab === "overview" && (
         <OverviewTab
           insights={insights}
@@ -139,7 +134,6 @@ function DashboardPage() {
   );
 }
 
-// Scoped styles for Dashboard-specific elements (Modals/Loaders)
 const localStyles = {
   loader: {
     height: "100vh", display: "flex", flexDirection: "column",

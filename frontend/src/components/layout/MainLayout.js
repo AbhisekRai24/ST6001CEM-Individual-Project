@@ -2,14 +2,14 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const COLORS = {
-    primary: "#6366f1", // Indigo
-    navBackground: "#0f172a", // Slate 900
+    primary: "#6366f1", 
+    navBackground: "#0f172a", 
     surface: "#ffffff",
     background: "#f8fafc",
     border: "#e2e8f0",
     textPrimary: "#1e293b",
     textSecondary: "#64748b",
-    activeText: "#ffffff", // Light text for dark background
+    activeText: "#ffffff", 
 };
 
 const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
@@ -22,7 +22,6 @@ const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
 
     return (
         <div style={styles.container}>
-            {/* 1. TOP NAV BAR */}
             <nav style={styles.topNav}>
                 <div style={styles.brandGroup}>
                     <div style={styles.logoBox}>G</div>
@@ -41,7 +40,6 @@ const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
             </nav>
 
             <div style={styles.layoutBody}>
-                {/* 2. SIDEBAR */}
                 <aside style={styles.sidebar}>
                     <div style={styles.menuLabel}>Main Menu</div>
                     {tabs.map((tab) => {
@@ -53,7 +51,6 @@ const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
                                 onClick={() => setActiveTab(tab.id)}
                                 style={{
                                     ...styles.sideTab,
-                                    // Only apply active styles if this specific ID matches
                                     backgroundColor: isActive ? COLORS.navBackground : "transparent",
                                     color: isActive ? COLORS.activeText : COLORS.textSecondary,
                                     fontWeight: isActive ? "600" : "500",
@@ -63,7 +60,6 @@ const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
                                 <span style={styles.tabIcon}>{tab.icon}</span>
                                 <span style={{ flex: 1 }}>{tab.label}</span>
 
-                                {/* Visual Accent: Framer motion pill */}
                                 {isActive && (
                                     <motion.div
                                         layoutId="sidebarActive"
@@ -88,7 +84,6 @@ const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
                     })}
                 </aside>
 
-                {/* 3. MAIN CONTENT AREA */}
                 <main style={styles.mainArea}>
                     <AnimatePresence mode="wait">
                         <motion.div
