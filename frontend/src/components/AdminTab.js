@@ -485,9 +485,7 @@ function AdminTab({ predictions, onDataChange }) {
                           </span>
                         )}
                       </div>
-                      <div style={{ fontSize: '12px', color: '#d97706' }}>
-                        Re-run all {predictions.length} member predictions with the currently selected model
-                      </div>
+
                     </div>
                     <button
                       onClick={handleRepredictAll}
@@ -761,89 +759,11 @@ function AdminTab({ predictions, onDataChange }) {
           color: '#6b7280',
           lineHeight: '1.6'
         }}>
-          <strong style={{ color: '#374151', display: 'block', marginBottom: '8px' }}>
-            📊 System Information
-          </strong>
-          <div>
-            • Total Members: {predictions.length}
-            <br />
-            • ML Predictions: {predictions.filter(p => p.predictionSource === 'ml_model' || p.modelUsed === currentModel?.active_model).length}
-            <br />
-            • Rule-based Predictions: {predictions.filter(p => p.predictionSource === 'rule_based').length}
-            <br />
-            • Average Confidence: {predictions.length > 0
-              ? (predictions.reduce((sum, p) => sum + (p.confidence || 0), 0) / predictions.length).toFixed(1)
-              : 0}%
-          </div>
+
         </div>
       </div>
 
-      {/* Help & Documentation */}
-      <div style={{
-        marginTop: '24px',
-        padding: '20px',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        borderRadius: '12px',
-        color: 'white'
-      }}>
-        <h3 style={{ margin: '0 0 12px 0', fontSize: '16px' }}>
-          📚 Documentation & Help
-        </h3>
-        <p style={{ margin: '0 0 16px 0', fontSize: '14px', opacity: 0.9 }}>
-          Need help understanding the system? Here are some quick resources:
-        </p>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '12px'
-        }}>
-          <div style={{
-            padding: '12px',
-            background: 'rgba(255,255,255,0.1)',
-            borderRadius: '8px',
-            fontSize: '13px'
-          }}>
-            <strong style={{ display: 'block', marginBottom: '4px' }}>
-              🎯 Risk Levels
-            </strong>
-            High: &gt;70% dropout chance
-            <br />
-            Medium: 40-70% chance
-            <br />
-            Low: &lt;40% chance
-          </div>
-          <div style={{
-            padding: '12px',
-            background: 'rgba(255,255,255,0.1)',
-            borderRadius: '8px',
-            fontSize: '13px'
-          }}>
-            <strong style={{ display: 'block', marginBottom: '4px' }}>
-              📊 Attendance
-            </strong>
-            Tracked weekly (Week 1-4)
-            <br />
-            0-7 days per week
-            <br />
-            Average displayed
-          </div>
-          <div style={{
-            padding: '12px',
-            background: 'rgba(255,255,255,0.1)',
-            borderRadius: '8px',
-            fontSize: '13px'
-          }}>
-            <strong style={{ display: 'block', marginBottom: '4px' }}>
-              🤖 ML Models
-            </strong>
-            {currentModel?.display_name} ({(currentModel?.accuracy * 100).toFixed(0)}% acc)
-            <br />
-            21 engineered features
-            <br />
-            Switchable in real-time
-          </div>
-        </div>
-      </div>
+
     </div>
   );
 }

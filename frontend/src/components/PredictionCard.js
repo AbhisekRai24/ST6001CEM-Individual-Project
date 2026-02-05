@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import ConsistencyHeatmap from "../components/ConsistencyHeatmap.jsx";
+import WeeklyTrendChart from '../components/Weeklytrendchart.jsx';
 
 
 function CompactPredictionCard({ prediction, onMemberDeleted }) {
@@ -49,13 +49,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
 
   // Risk emoji
   const riskEmoji = riskLevel === 'high' ? '🔴' : riskLevel === 'medium' ? '🟡' : '🟢';
-
-  // Attendance bar color
-  const getAttendanceColor = (count) => {
-    if (count >= 4) return '#10b981';
-    if (count >= 2) return '#f59e0b';
-    return '#ef4444';
-  };
 
   useEffect(() => {
     if (activeTab === 'actions' && isExpanded) {
@@ -109,7 +102,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
 
       if (response.ok) {
         alert(`✅ Alert sent successfully!\n\nTo: ${name}\nSubject: ${data.alert.subject}\n\nThe alert has been logged in the system.`);
-        loadAlerts(); 
+        loadAlerts();
       } else {
         alert(`❌ Failed to send alert: ${data.error}`);
       }
@@ -118,6 +111,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
       alert('❌ Failed to send alert. Please try again.');
     }
   };
+
   const handleAddNote = async () => {
     const noteText = prompt(`Add note for ${name}:`);
 
@@ -131,7 +125,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           note: noteText.trim(),
-          staffName: 'Staff' 
+          staffName: 'Staff'
         })
       });
 
@@ -139,7 +133,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
 
       if (response.ok) {
         alert(`✅ Note added successfully!\n\n"${noteText}"\n\nNote has been saved to member's record.`);
-        loadNotes(); // Refresh notes
+        loadNotes();
       } else {
         alert(`❌ Failed to add note: ${data.error}`);
       }
@@ -149,7 +143,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
     }
   };
 
-  // Delete member
   const handleDelete = async () => {
     if (!confirm(`⚠️ Delete ${name}?\n\nThis will permanently remove:\n• Member record\n• Prediction data\n• All notes and alerts\n\nThis action cannot be undone.`)) {
       return;
@@ -245,7 +238,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
             }}>
               {retentionPercentage}%
             </div>
-            {isMLPrediction && (
+            {/* {isMLPrediction && (
               <span style={{
                 background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
                 color: 'white',
@@ -258,8 +251,7 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
                   actualModelSource === 'random_forest' ? 'Random Forest' :
                     actualModelSource.replace('_', ' ')})
               </span>
-            )}
-
+            )} */}
           </div>
         </div>
 
@@ -275,14 +267,14 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
             <strong style={{ color: '#374151' }}>🎯</strong> {riskLevel.charAt(0).toUpperCase() + riskLevel.slice(1)} Risk
           </span>
           <span>
-            <strong style={{ color: '#374151' }}>📊</strong> {attendance}visits/week
+            <strong style={{ color: '#374151' }}>📊</strong> {attendance} visits/week
           </span>
           <span>
-            <strong style={{ color: '#374151' }}>⏱️</strong>Member for {membershipDurationDays} days
+            <strong style={{ color: '#374151' }}>⏱️</strong> Member for {membershipDurationDays} days
           </span>
           {confidence !== undefined && (
             <span>
-              <strong style={{ color: '#374151' }}>💪</strong>Prediction reliability: {confidence.toFixed(0)}% confident
+              <strong style={{ color: '#374151' }}>💪</strong> Prediction reliability: {confidence.toFixed(0)}% confident
             </span>
           )}
         </div>
@@ -307,10 +299,8 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
         </button>
       </div>
 
-      {/* Expanded Content */}
       {isExpanded && (
         <>
-          {/* Additional Info */}
           <div style={{
             padding: '0 16px 12px 16px',
             fontSize: '13px',
@@ -320,7 +310,6 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
             Age {age} · {gender || 'Other'}
           </div>
 
-          {/* Tab Navigation */}
           <div style={{
             display: 'flex',
             borderBottom: '2px solid #f3f4f6',
@@ -501,86 +490,15 @@ function CompactPredictionCard({ prediction, onMemberDeleted }) {
             {/* ATTENDANCE TAB */}
             {activeTab === 'attendance' && (
               <div>
-                <div style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  marginBottom: '16px'
-                }}>
-                  <strong style={{ fontSize: '14px', color: '#374151' }}>
-                    📊 Weekly Attendance Trend
-                  </strong>
-                  <span style={{
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    color: attendanceTrend < 0 ? '#ef4444' : attendanceTrend > 0 ? '#10b981' : '#6b7280'
-                  }}>
-                    {attendanceTrend < 0 ? '📉' : attendanceTrend > 0 ? '📈' : '➡️'} {attendanceTrend > 0 ? '+' : ''}{attendanceTrend}
-                  </span>
-                </div>
-
-                {/* Weekly Bars */}
-                <div style={{
-                  padding: '16px',
-                  background: '#fafafa',
-                  borderRadius: '8px',
-                  marginBottom: '16px'
-                }}>
-                  {[
-                    { week: 1, value: week1 },
-                    { week: 2, value: week2 },
-                    { week: 3, value: week3 },
-                    { week: 4, value: week4 }
-                  ].map(({ week, value }) => (
-                    <div key={week} style={{ marginBottom: '12px' }}>
-                      <div style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        marginBottom: '4px',
-                        fontSize: '13px'
-                      }}>
-                        <span style={{ color: '#6b7280', fontWeight: '500' }}>Week {week}</span>
-                        <span style={{ color: '#374151', fontWeight: '600' }}>{value} days</span>
-                      </div>
-                      <div style={{
-                        height: '24px',
-                        background: '#e5e7eb',
-                        borderRadius: '4px',
-                        overflow: 'hidden',
-                        position: 'relative'
-                      }}>
-                        <div style={{
-                          position: 'absolute',
-                          left: 0,
-                          top: 0,
-                          height: '100%',
-                          width: `${(value / 7) * 100}%`,
-                          background: getAttendanceColor(value),
-                          display: 'flex',
-                          alignItems: 'center',
-                          paddingLeft: value > 0 ? '8px' : '0',
-                          color: 'white',
-                          fontSize: '12px',
-                          fontWeight: '600',
-                          transition: 'width 0.3s ease'
-                        }}>
-                          {value > 0 && value}
-                        </div>
-                      </div>
-                    </div>
-
-                  ))}
-                </div>
-
-
-                <ConsistencyHeatmap member={prediction} />
-
+                {/* Weekly Trend Chart */}
+                <WeeklyTrendChart member={prediction} />
 
                 {/* Analysis */}
                 <div style={{
                   padding: '12px',
                   background: '#fafafa',
-                  borderRadius: '8px'
+                  borderRadius: '8px',
+                  marginTop: '16px'
                 }}>
                   <strong style={{ fontSize: '14px', color: '#374151', display: 'block', marginBottom: '8px' }}>
                     Analysis

@@ -2,14 +2,14 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const COLORS = {
-    primary: "#6366f1", 
-    navBackground: "#0f172a", 
+    primary: "#6366f1",
+    navBackground: "#0f172a",
     surface: "#ffffff",
     background: "#f8fafc",
     border: "#e2e8f0",
     textPrimary: "#1e293b",
     textSecondary: "#64748b",
-    activeText: "#ffffff", 
+    activeText: "#ffffff",
 };
 
 const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
@@ -24,7 +24,11 @@ const MainLayout = ({ children, activeTab, setActiveTab, memberCount }) => {
         <div style={styles.container}>
             <nav style={styles.topNav}>
                 <div style={styles.brandGroup}>
-                    <div style={styles.logoBox}>G</div>
+                    <img
+                        src={`${process.env.PUBLIC_URL}/logo.png`}
+                        alt="RetainPro Logo"
+                        style={styles.logoImage}
+                    />
                     <div>
                         <div style={styles.brandTitle}>RetainPro</div>
                         <div style={styles.brandSubtitle}>Predict & Retain Gym Members</div>
@@ -125,8 +129,12 @@ const styles = {
         alignItems: "center", justifyContent: "space-between", padding: "0 28px", zIndex: 100,
     },
     brandGroup: { display: "flex", alignItems: "center", gap: "14px" },
-    logoBox: { width: "32px", height: "32px", backgroundColor: COLORS.primary, borderRadius: "6px", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800" },
-    brandTitle: { fontSize: "18px", fontWeight: "700", color: "#f1f5f9", lineHeight: 1 },
+    logoImage: {
+        width: "28px",
+        height: "28px",
+        borderRadius: "6px",
+        objectFit: "contain",
+    }, brandTitle: { fontSize: "18px", fontWeight: "700", color: "#f1f5f9", lineHeight: 1 },
     brandSubtitle: { fontSize: "10px", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "1px", marginTop: "4px" },
     navRight: { display: "flex", alignItems: "center", gap: "20px" },
     statusGroup: { display: "flex", alignItems: "center", gap: "8px" },

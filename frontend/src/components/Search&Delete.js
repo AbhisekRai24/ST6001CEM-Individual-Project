@@ -38,7 +38,7 @@ function SearchDelete({ onDataChange }) {
                 `http://localhost:5000/delete-member/${encodeURIComponent(email)}`,
                 { method: 'DELETE' }
             );
-            
+
             if (response.ok) {
                 alert('Member deleted successfully');
                 setSearchResults(searchResults.filter(r => r.email !== email));
@@ -58,9 +58,9 @@ function SearchDelete({ onDataChange }) {
             const response = await fetch('http://localhost:5000/clear-all', {
                 method: 'DELETE'
             });
-            
+
             const data = await response.json();
-            
+
             if (response.ok) {
                 alert(`Deleted ${data.members_deleted} members and ${data.predictions_deleted} predictions`);
                 setSearchResults([]);
@@ -81,9 +81,9 @@ function SearchDelete({ onDataChange }) {
             const response = await fetch('http://localhost:5000/delete-high-risk', {
                 method: 'DELETE'
             });
-            
+
             const data = await response.json();
-            
+
             if (response.ok) {
                 alert(`Deleted ${data.members_deleted} high-risk members`);
                 setSearchResults([]);
@@ -184,7 +184,7 @@ function SearchDelete({ onDataChange }) {
                                         }}>
                                             {result.email} • Risk: <span style={{
                                                 color: result.riskLevel === 'high' ? '#ef4444' :
-                                                       result.riskLevel === 'medium' ? '#f59e0b' : '#22c55e',
+                                                    result.riskLevel === 'medium' ? '#f59e0b' : '#22c55e',
                                                 fontWeight: '600'
                                             }}>{result.riskLevel}</span>
                                         </p>
@@ -306,7 +306,7 @@ function SearchDelete({ onDataChange }) {
                             ⚠️ Confirm Delete
                         </h3>
                         <p style={{ margin: '0 0 20px 0', color: '#64748b' }}>
-                            {deleteType === 'all' 
+                            {deleteType === 'all'
                                 ? 'This will delete ALL members and predictions. This action cannot be undone!'
                                 : 'This will delete all high-risk members. This action cannot be undone!'}
                         </p>
@@ -359,12 +359,7 @@ function SearchDelete({ onDataChange }) {
                 fontSize: '13px',
                 color: '#1e40af'
             }}>
-                <strong>💡 Tips:</strong>
-                <ul style={{ margin: '8px 0 0 0', paddingLeft: '20px' }}>
-                    <li>Use search to find specific members quickly</li>
-                    <li>Export CSV for reports and analysis</li>
-                    <li>Clear all data when testing new uploads</li>
-                </ul>
+
             </div>
         </div>
     );

@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import CSVUpload from '../components/CSVUpload.js';
 import RiskBreakdownChart from '../components/RiskBreakdownChart.js';
 import AgeDistributionChart from '../components/AgeDistributionChart.js';
+import SocialConnectionChart from '../components/Socialconnectionchart.js';
+import MembershipTypeChart from '../components/Membershiptypechart.js';
 
 const COLORS = {
   indigo: "#6366f1",
@@ -68,13 +70,7 @@ function OverviewTab({ insights, onUploadSuccess, predictions }) {
           <h2 style={styles.title}>Intelligence Overview</h2>
           <p style={styles.subtitle}>Real-time retention analytics and dropout risk monitoring.</p>
         </div>
-        <div style={styles.aiBadge}>
-          <span style={styles.aiIcon}>🤖</span>
-          <div>
-            <div style={styles.aiTitle}>AI Model Active</div>
-            <div style={styles.aiSub}>Random Forest • 81% Accuracy</div>
-          </div>
-        </div>
+
       </div>
 
       {/* 2. Primary Metrics Row */}
@@ -97,10 +93,10 @@ function OverviewTab({ insights, onUploadSuccess, predictions }) {
       <div style={styles.middleGrid}>
         <motion.div variants={item} style={styles.actionCard}>
           <div style={styles.cardHeader}>
-            <h3 style={styles.cardTitle}>Data Ingestion</h3>
+            <h3 style={styles.cardTitle}>Data Intake</h3>
             <span style={styles.tag}>CSV Upload</span>
           </div>
-          <p style={styles.cardDesc}>Upload member attendance logs to refresh prediction models.</p>
+          <p style={styles.cardDesc}>Upload member attendance logs.</p>
           <CSVUpload onSuccess={onUploadSuccess} />
         </motion.div>
 
@@ -125,7 +121,7 @@ function OverviewTab({ insights, onUploadSuccess, predictions }) {
         </motion.div>
       </div>
 
-      {/* 4. Charts Section */}
+      {/* 4. Basic Charts Section */}
       <div style={styles.chartsGrid}>
         <motion.div variants={item} style={styles.chartContainer}>
           <div style={styles.cardHeader}>
@@ -141,6 +137,28 @@ function OverviewTab({ insights, onUploadSuccess, predictions }) {
           <AgeDistributionChart insights={insights} />
         </motion.div>
       </div>
+
+      {/* 5. NEW: Social Connection Impact Analysis */}
+      <motion.div variants={item} style={styles.fullWidthChart}>
+        <div style={styles.chartHeader}>
+          <div>
+            <h3 style={styles.chartTitle}>Social Connection Impact</h3>
+            <p style={styles.chartSubtitle}>How workout partners and referral sources affect first-month retention</p>
+          </div>
+        </div>
+        <SocialConnectionChart predictions={predictions} />
+      </motion.div>
+
+      {/* 6. NEW: Membership Type Performance Dashboard */}
+      <motion.div variants={item} style={styles.fullWidthChart}>
+        <div style={styles.chartHeader}>
+          <div>
+            <h3 style={styles.chartTitle}>Membership Type Performance</h3>
+            <p style={styles.chartSubtitle}>Comparative analysis of Basic, Premium, and Annual membership retention</p>
+          </div>
+        </div>
+        <MembershipTypeChart predictions={predictions} />
+      </motion.div>
 
     </motion.div>
   );
@@ -170,6 +188,7 @@ const styles = {
     border: '1px solid #e2e8f0',
     boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
   },
+  aiIcon: { fontSize: '20px' },
   aiTitle: { fontSize: '13px', fontWeight: '700', color: COLORS.dark },
   aiSub: { fontSize: '11px', color: COLORS.emerald, fontWeight: '600' },
 
@@ -239,7 +258,42 @@ const styles = {
     padding: '24px',
     borderRadius: '16px',
     border: '1px solid #e2e8f0',
-  }
+  },
+
+  // NEW: Full-width chart styles
+  fullWidthChart: {
+    backgroundColor: 'white',
+    padding: '28px',
+    borderRadius: '16px',
+    border: '1px solid #e2e8f0',
+    boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
+  },
+  chartHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: '24px',
+  },
+  chartTitle: {
+    fontSize: '18px',
+    fontWeight: '700',
+    color: COLORS.dark,
+    margin: 0,
+  },
+  chartSubtitle: {
+    fontSize: '13px',
+    color: COLORS.slate,
+    margin: '4px 0 0 0',
+  },
+  newBadge: {
+    fontSize: '10px',
+    fontWeight: '800',
+    padding: '4px 10px',
+    borderRadius: '6px',
+    backgroundColor: '#dcfce7',
+    color: '#166534',
+    letterSpacing: '0.5px',
+  },
 };
 
 export default OverviewTab;

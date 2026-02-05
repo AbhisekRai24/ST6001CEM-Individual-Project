@@ -60,7 +60,29 @@ function MembersTab({ predictions }) {
   };
 
   return (
+
     <div>
+      {/* Header Section */}
+      <div style={{
+        marginBottom: '24px'
+      }}>
+        <h2 style={{
+          fontSize: '24px',
+          fontWeight: '700',
+          color: '#0f172a',
+          margin: 0,
+          marginBottom: '4px'
+        }}>
+          Member Directory
+        </h2>
+        <p style={{
+          fontSize: '14px',
+          color: '#64748b',
+          margin: 0
+        }}>
+          Search, filter, and manage individual member retention profiles
+        </p>
+      </div>
       <div style={{
         background: 'white',
         padding: '20px',
@@ -166,7 +188,7 @@ function MembersTab({ predictions }) {
               key={prediction.email}
               prediction={prediction}
               onMemberDeleted={(email) => {
-                window.location.reload(); 
+                window.location.reload();
               }}
             />
           ))}

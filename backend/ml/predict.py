@@ -1,8 +1,6 @@
 """
 ML Prediction Module - NEPAL GYM VERSION
-=========================================
-✨ Simplified features for Nepal context
-🔄 Safe None handling throughout
+
 """
 
 import os
@@ -61,11 +59,8 @@ def load_feature_names():
     except FileNotFoundError:
         return None
 
-
-# Global model cache
 _MODEL_CACHE = None
 _MODEL_NAME_CACHE = None
-
 
 def get_model():
     """Get cached model or load it."""
@@ -136,7 +131,7 @@ def safe_string(value, default=''):
 
 
 # ═══════════════════════════════════════════════════════════
-# FEATURE ENGINEERING - NEPAL GYM VERSION
+# FEATURE ENGINEERING
 # ═══════════════════════════════════════════════════════════
 
 def engineer_features(member: dict) -> pd.DataFrame:
@@ -146,20 +141,14 @@ def engineer_features(member: dict) -> pd.DataFrame:
     """
     features = pd.DataFrame()
     
-    # ========================================
-    # BASIC DEMOGRAPHIC FEATURES
-    # ========================================
+   
     features['age'] = [safe_int(member.get('age'), 25)]
     features['membership_days'] = [safe_int(member.get('membershipDurationDays'), 30)]
     
-    # Encode gender
     gender_map = {'male': 0, 'female': 1, 'other': 2}
     gender = safe_string(member.get('gender'), 'other')
     features['gender_encoded'] = [gender_map.get(gender, 2)]
-    
-    # ========================================
-    # WEEKLY ATTENDANCE (PRIMARY PREDICTOR)
-    # ========================================
+
     w1 = safe_float(member.get('week1'), 0)
     w2 = safe_float(member.get('week2'), 0)
     w3 = safe_float(member.get('week3'), 0)
@@ -170,72 +159,49 @@ def engineer_features(member: dict) -> pd.DataFrame:
     features['week3'] = [w3]
     features['week4'] = [w4]
     
-    # ========================================
-    # ATTENDANCE TREND FEATURES
-    # ========================================
+
     features['avg_attendance'] = [(w1 + w2 + w3 + w4) / 4]
     features['total_attendance'] = [w1 + w2 + w3 + w4]
     features['attendance_trend'] = [w4 - w1]
     features['consistency_score'] = [np.std([w1, w2, w3, w4])]
-    
-    # ========================================
-    # BEHAVIORAL SIGNALS
-    # ========================================
+  
     features['zero_weeks'] = [sum([1 for w in [w1, w2, w3, w4] if w == 0])]
     features['recent_drop'] = [1 if w4 < w3 else 0]
     features['sharp_decline'] = [1 if (w1 - w4) >= 3 else 0]
     features['last_week_zero'] = [1 if w4 == 0 else 0]
-    
-    # ========================================
-    # NEPAL GYM SPECIFIC FEATURES
-    # ========================================
-    
-    # Membership type encoding (Basic=0, Premium=1, Annual=2)
+
     membership_map = {'basic': 0, 'premium': 1, 'annual': 2}
     membership_type = safe_string(member.get('membership_type'), 'basic')
     features['membership_encoded'] = [membership_map.get(membership_type, 0)]
     
-    # Personal training sessions (count)
     pt_sessions = safe_int(member.get('personal_training_sessions'), 0)
     features['personal_training_sessions'] = [pt_sessions]
     
-    # Has workout partner (0/1)
     has_partner = safe_bool(member.get('has_workout_partner'), False)
     features['has_workout_partner'] = [1 if has_partner else 0]
     
-    # Referral source encoding
-    # friend/existing_member = social (1), others = non-social (0)
     referral = safe_string(member.get('referral_source'), 'walk_in')
     features['referral_social'] = [1 if referral in ['friend', 'existing_member'] else 0]
     
-    # ========================================
-    # ENGAGEMENT SCORE
-    # ========================================
+   
     avg = features['avg_attendance'].iloc[0]
     std = features['consistency_score'].iloc[0]
     trend = features['attendance_trend'].iloc[0]
     
     features['engagement_score'] = [
-        avg * 0.4 +                    # Base attendance (40%)
-        (7 - std) * 0.3 +              # Consistency (30%)
-        (trend + 3) * 0.3              # Trend (30%)
+        avg * 0.4 +                    
+        (7 - std) * 0.3 +              
+        (trend + 3) * 0.3              
     ]
-    
-    # ========================================
-    # INTERACTION FEATURES
-    # ========================================
-    
-    # Premium member with PT sessions
+   
     features['premium_with_pt'] = [
         1 if (features['membership_encoded'].iloc[0] >= 1 and pt_sessions >= 2) else 0
     ]
     
-    # Social support (has partner OR social referral)
     features['has_social_support'] = [
         1 if (has_partner or referral in ['friend', 'existing_member']) else 0
     ]
     
-    # High-risk new member (new + no PT + no partner)
     features['risky_newcomer'] = [
         1 if (features['membership_days'].iloc[0] <= 30 and 
               pt_sessions == 0 and 
@@ -243,22 +209,16 @@ def engineer_features(member: dict) -> pd.DataFrame:
               avg < 2) else 0
     ]
     
-    # Committed member (annual plan OR high PT sessions)
     features['committed_member'] = [
         1 if (membership_type == 'annual' or pt_sessions >= 4) else 0
     ]
     
-    # ========================================
-    # AGE BRACKETS
-    # ========================================
+
     age = features['age'].iloc[0]
     features['age_young'] = [1 if age < 25 else 0]
     features['age_mid'] = [1 if 25 <= age < 40 else 0]
     features['age_senior'] = [1 if age >= 40 else 0]
-    
-    # ========================================
-    # MEMBERSHIP STAGE
-    # ========================================
+
     days = features['membership_days'].iloc[0]
     features['new_member'] = [1 if days <= 30 else 0]
     features['mid_member'] = [1 if 30 < days <= 180 else 0]
@@ -268,7 +228,7 @@ def engineer_features(member: dict) -> pd.DataFrame:
 
 
 # ═══════════════════════════════════════════════════════════
-# PREDICTION - NEPAL GYM VERSION
+# PREDICTION
 # ═══════════════════════════════════════════════════════════
 
 def predict_retention(member: dict) -> dict:
@@ -282,7 +242,6 @@ def predict_retention(member: dict) -> dict:
         return rule_based_prediction(member)
     
     try:
-        # Engineer features
         X = engineer_features(member)
         
         # Make prediction
@@ -290,7 +249,6 @@ def predict_retention(member: dict) -> dict:
         retention_prob = float(prediction_proba[0])
         churn_prob = float(prediction_proba[1])
         
-        # Base risk from model
         if churn_prob >= 0.7:
             base_risk = "high"
         elif churn_prob >= 0.4:
@@ -298,25 +256,20 @@ def predict_retention(member: dict) -> dict:
         else:
             base_risk = "low"
         
-        # Adjust based on Nepal-specific factors
         risk_modifiers = 0
         
-        # Critical flags
         if safe_float(member.get('week4'), 0) == 0:
             risk_modifiers += 1
         
-        # No social support (no partner + non-social referral)
         has_partner = safe_bool(member.get('has_workout_partner'), False)
         referral = safe_string(member.get('referral_source'), 'walk_in')
         if not has_partner and referral not in ['friend', 'existing_member']:
             risk_modifiers += 0.5
         
-        # No PT sessions
         pt_sessions = safe_int(member.get('personal_training_sessions'), 0)
         if pt_sessions == 0:
             risk_modifiers += 0.5
         
-        # Apply modifiers
         if base_risk == "medium" and risk_modifiers >= 1.5:
             risk_level = "high"
         elif base_risk == "low" and risk_modifiers >= 2:
@@ -324,7 +277,6 @@ def predict_retention(member: dict) -> dict:
         else:
             risk_level = base_risk
         
-        # Churn timeline estimation
         w1 = safe_float(member.get('week1'), 0)
         w2 = safe_float(member.get('week2'), 0)
         w3 = safe_float(member.get('week3'), 0)
@@ -368,7 +320,7 @@ def predict_retention(member: dict) -> dict:
 
 
 def rule_based_prediction(member: dict) -> dict:
-    """Fallback rule-based prediction - NEPAL GYM VERSION."""
+    """Fallback rule-based prediction."""
     
     w1 = safe_float(member.get('week1'), 0)
     w2 = safe_float(member.get('week2'), 0)
@@ -421,7 +373,7 @@ def rule_based_prediction(member: dict) -> dict:
 
 
 # ═══════════════════════════════════════════════════════════
-# RISK FACTORS - NEPAL GYM VERSION
+# RISK FACTORS 
 # ═══════════════════════════════════════════════════════════
 
 def get_risk_factors(member: dict) -> list:
@@ -431,7 +383,6 @@ def get_risk_factors(member: dict) -> list:
     """
     risk_factors = []
     
-    # SAFE EXTRACTION
     w1 = safe_float(member.get('week1'), 0)
     w2 = safe_float(member.get('week2'), 0)
     w3 = safe_float(member.get('week3'), 0)
